@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - BUMDes Cikahuripan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .admin-panel {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .step-number {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .preview-website {
+            border: 3px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-2 rounded-lg">
+                        <i class="fas fa-cog text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">Admin Panel</h1>
+                        <p class="text-sm text-gray-600">BUMDes Cikahuripan - Makmur Mandiri Sejahtera</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#dashboard" class="text-gray-700 hover:text-blue-600 font-medium transition">Dashboard</a>
+                    <a href="#kelola" class="text-gray-700 hover:text-blue-600 font-medium transition">Kelola Website</a>
+                    <a href="#tutorial" class="text-gray-700 hover:text-blue-600 font-medium transition">Tutorial</a>
+                    <a href="#preview" class="text-gray-700 hover:text-blue-600 font-medium transition">Preview</a>
+                </div>
+                <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white pt-24 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center animate-fade-in">
+                <h2 class="text-5xl font-bold mb-6">
+                    ⚙️ Admin Panel<br>
+                    <span class="text-yellow-300">BUMDes Cikahuripan</span>
+                </h2>
+                <p class="text-xl mb-8 max-w-3xl mx-auto opacity-90">
+                    Kelola website "Makmur Mandiri Sejahtera" dengan mudah - Edit konten, ganti tampilan, dan monitor performa
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="scrollToSection('kelola')" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-8 py-4 rounded-full font-bold hover:from-yellow-500 hover:to-orange-600 transition duration-300 shadow-lg">
+                        <i class="fas fa-edit mr-2"></i>Kelola Website
+                    </button>
+                    <button onclick="scrollToSection('preview')" class="bg-gradient-to-r from-green-400 to-blue-500 text-white px-8 py-4 rounded-full font-bold hover:from-green-500 hover:to-blue-600 transition duration-300 shadow-lg">
+                        <i class="fas fa-eye mr-2"></i>Lihat Website
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section id="dashboard" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold gradient-text mb-4">📊 Dashboard Website</h3>
+                <p class="text-gray-600">Status dan performa website BUMDes Cikahuripan</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8 text-center mb-12">
+                <div class="animate-fade-in bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl">
+                    <div class="text-4xl font-bold text-blue-500 mb-2">👥</div>
+                    <div class="text-2xl font-bold text-gray-800 mb-1">1,247</div>
+                    <p class="text-gray-600">Pengunjung Bulan Ini</p>
+                </div>
+                <div class="animate-fade-in bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl">
+                    <div class="text-4xl font-bold text-green-500 mb-2">📞</div>
+                    <div class="text-2xl font-bold text-gray-800 mb-1">89</div>
+                    <p class="text-gray-600">Kontak Masuk</p>
+                </div>
+                <div class="animate-fade-in bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl">
+                    <div class="text-4xl font-bold text-purple-500 mb-2">🌐</div>
+                    <div class="text-2xl font-bold text-gray-800 mb-1">Online</div>
+                    <p class="text-gray-600">Status Website</p>
+                </div>
+                <div class="animate-fade-in bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-2xl">
+                    <div class="text-4xl font-bold text-orange-500 mb-2">📈</div>
+                    <div class="text-2xl font-bold text-gray-800 mb-1">+34%</div>
+                    <p class="text-gray-600">Pertumbuhan</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 p-8 rounded-2xl text-white">
+                <h4 class="text-2xl font-bold mb-6">🚀 Aksi Cepat</h4>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <button onclick="openModal('editContentModal')" class="bg-white/20 hover:bg-white/30 p-4 rounded-xl transition duration-300">
+                        <i class="fas fa-edit text-2xl mb-2"></i>
+                        <div class="font-bold">Edit Konten</div>
+                        <div class="text-sm opacity-90">Ubah teks & informasi</div>
+                    </button>
+                    <button onclick="openModal('themeModal')" class="bg-white/20 hover:bg-white/30 p-4 rounded-xl transition duration-300">
+                        <i class="fas fa-palette text-2xl mb-2"></i>
+                        <div class="font-bold">Ganti Tema</div>
+                        <div class="text-sm opacity-90">Ubah warna & tampilan</div>
+                    </button>
+                    <button onclick="openModal('publishModal')" class="bg-white/20 hover:bg-white/30 p-4 rounded-xl transition duration-300">
+                        <i class="fas fa-globe text-2xl mb-2"></i>
+                        <div class="font-bold">Publish Update</div>
+                        <div class="text-sm opacity-90">Terapkan perubahan</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kelola Website -->
+    <section id="kelola" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold gradient-text mb-4">🛠️ Kelola Website</h3>
+                <p class="text-xl text-gray-600">Tools lengkap untuk mengelola BUMDes Cikahuripan</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Edit Informasi Utama -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-xl">
+                    <div class="bg-gradient-to-r from-blue-400 to-blue-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-info-circle text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4">📝 Edit Informasi Utama</h4>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-blue-50 p-4 rounded-xl">
+                            <h5 class="font-bold text-blue-800 mb-2">Nama BUMDes:</h5>
+                            <p class="text-blue-700">"BUMDes Cikahuripan"</p>
+                            <button onclick="editField('nama')" class="text-blue-600 hover:text-blue-800 text-sm mt-1">
+                                <i class="fas fa-edit mr-1"></i>Edit
+                            </button>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-xl">
+                            <h5 class="font-bold text-green-800 mb-2">Tagline:</h5>
+                            <p class="text-green-700">"Makmur Mandiri Sejahtera"</p>
+                            <button onclick="editField('tagline')" class="text-green-600 hover:text-green-800 text-sm mt-1">
+                                <i class="fas fa-edit mr-1"></i>Edit
+                            </button>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-xl">
+                            <h5 class="font-bold text-purple-800 mb-2">Deskripsi Layanan:</h5>
+                            <p class="text-purple-700 text-sm">Layanan internet, pembayaran digital, dan pemberdayaan masyarakat</p>
+                            <button onclick="editField('deskripsi')" class="text-purple-600 hover:text-purple-800 text-sm mt-1">
+                                <i class="fas fa-edit mr-1"></i>Edit
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button onclick="openModal('editInfoModal')" class="w-full bg-gradient-to-r from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white py-3 rounded-xl font-bold transition duration-300">
+                        <i class="fas fa-keyboard mr-2"></i>Editor Lengkap
+                    </button>
+                </div>
+
+                <!-- Edit Kontak & Alamat -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-xl">
+                    <div class="bg-gradient-to-r from-green-400 to-green-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4">📍 Edit Kontak & Alamat</h4>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-phone text-green-600"></i>
+                                <span class="text-gray-700">Nomor Telepon</span>
+                            </div>
+                            <button onclick="editContact('phone')" class="text-blue-600 hover:text-blue-800">
+                                <i class="fas fa-pencil-alt"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                                <span class="text-gray-700">Email</span>
+                            </div>
+                            <button onclick="editContact('email')" class="text-blue-600 hover:text-blue-800">
+                                <i class="fas fa-pencil-alt"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-map-marker-alt text-red-600"></i>
+                                <span class="text-gray-700">Alamat Lengkap</span>
+                            </div>
+                            <button onclick="editContact('address')" class="text-blue-600 hover:text-blue-800">
+                                <i class="fas fa-pencil-alt"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-clock text-orange-600"></i>
+                                <span class="text-gray-700">Jam Operasional</span>
+                            </div>
+                            <button onclick="editContact('hours')" class="text-blue-600 hover:text-blue-800">
+                                <i class="fas fa-pencil-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button onclick="openModal('contactModal')" class="w-full bg-gradient-to-r from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white py-3 rounded-xl font-bold transition duration-300">
+                        <i class="fas fa-address-book mr-2"></i>Kelola Kontak
+                    </button>
+                </div>
+
+                <!-- Edit Layanan & Harga -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-xl">
+                    <div class="bg-gradient-to-r from-purple-400 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tags text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4">💰 Edit Layanan & Harga</h4>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-purple-50 p-4 rounded-xl">
+                            <h5 class="font-bold text-purple-800 mb-3">Layanan Utama:</h5>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-purple-700">Internet WiFi</span>
+                                    <button onclick="editService('wifi')" class="text-purple-600 hover:text-purple-800 text-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-purple-700">Pembayaran Digital</span>
+                                    <button onclick="editService('payment')" class="text-purple-600 hover:text-purple-800 text-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-purple-700">Pelatihan Digital</span>
+                                    <button onclick="editService('training')" class="text-purple-600 hover:text-purple-800 text-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-xl">
+                            <h5 class="font-bold text-green-800 mb-2">Paket Harga:</h5>
+                            <p class="text-green-700 text-sm">Update daftar harga dan paket layanan</p>
+                            <button onclick="editPricing()" class="text-green-600 hover:text-green-800 text-sm mt-2">
+                                <i class="fas fa-dollar-sign mr-1"></i>Edit Harga
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button onclick="openModal('serviceModal')" class="w-full bg-gradient-to-r from-purple-400 to-purple-600 hover:from-purple-500 hover:to-purple-700 text-white py-3 rounded-xl font-bold transition duration-300">
+                        <i class="fas fa-cogs mr-2"></i>Kelola Layanan
+                    </button>
+                </div>
+
+                <!-- Kustomisasi Tampilan -->
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-xl">
+                    <div class="bg-gradient-to-r from-pink-400 to-pink-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-palette text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4">🎨 Kustomisasi Tampilan</h4>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <h5 class="font-bold text-gray-800 mb-3">Pilih Tema Warna:</h5>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button onclick="changeTheme('blue')" class="h-12 bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg hover:scale-105 transition duration-300 relative" title="Tema Biru Profesional">
+                                    <div class="absolute inset-0 flex items-center justify-center text-white text-xs font-bold opacity-0 hover:opacity-100 transition">Biru</div>
+                                </button>
+                                <button onclick="changeTheme('green')" class="h-12 bg-gradient-to-r from-green-400 to-green-600 rounded-lg hover:scale-105 transition duration-300 relative" title="Tema Hijau Segar">
+                                    <div class="absolute inset-0 flex items-center justify-center text-white text-xs font-bold opacity-0 hover:opacity-100 transition">Hijau</div>
+                                </button>
+                                <button onclick="changeTheme('purple')" class="h-12 bg-gradient-to-r from-purple-400 to-purple-600 rounded-lg hover:scale-105 transition duration-300 relative" title="Tema Ungu Modern">
+                                    <div class="absolute inset-0 flex items-center justify-center text-white text-xs font-bold opacity-0 hover:opacity-100 transition">Ungu</div>
+                                </button>
+                                <button onclick="changeTheme('orange')" class="h-12 bg-gradient-to-r from-orange-400 to-red-500 rounded-lg hover:scale-105 transition duration-300 relative" title="Tema Orange Energik">
+                                    <div class="absolute inset-0 flex items-center justify-center text-white text-xs font-bold opacity-0 hover:opacity-100 transition">Orange</div>
+                                </button>
+                                <button onclick="changeTheme('teal')" class="h-12 bg-gradient-to-r from-teal-400 to-cyan-500 rounded-lg hover:scale-105 transition duration-300 relative" title="Tema Teal Tenang">
+                                    <div class="absolute inset-0 flex items-center justify-center text-white text-xs font-bold opacity-0 hover:opacity-100 transition">Teal</div>
+                                </button>
+                                <button onclick="changeTheme('pink')" class="h-12 bg-gradient-to-r from-pink-400 to-rose-500 rounded-lg hover:scale-105 transition duration-300 relative" title="Tema Pink Hangat">
+                                    <div class="absolute inset-0 flex items-center justify-center text-white text-xs font-bold opacity-0 hover:opacity-100 transition">Pink</div>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-pink-50 p-4 rounded-xl">
+                            <h5 class="font-bold text-pink-800 mb-2">Rekomendasi Warna:</h5>
+                            <ul class="text-pink-700 text-sm space-y-1">
+                                <li>• <strong>Biru:</strong> Profesional & Terpercaya</li>
+                                <li>• <strong>Hijau:</strong> Ramah Lingkungan & Segar</li>
+                                <li>• <strong>Ungu:</strong> Modern & Inovatif</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <button onclick="openModal('designModal')" class="w-full bg-gradient-to-r from-pink-400 to-pink-600 hover:from-pink-500 hover:to-pink-700 text-white py-3 rounded-xl font-bold transition duration-300">
+                        <i class="fas fa-brush mr-2"></i>Kustomisasi Lanjutan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorial Section -->
+    <section id="tutorial" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold gradient-text mb-4">📚 Tutorial Lengkap</h3>
+                <p class="text-xl text-gray-600">Panduan step-by-step mengelola website BUMDes Cikahuripan</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Tutorial Publish -->
+                <div class="bg-gradient-to-r from-green-50 to-blue-50 p-8 rounded-2xl mb-8">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-6">🌐 Cara Update & Publish Website</h4>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="step-number w-10 h-10 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">1</div>
+                            <div>
+                                <h5 class="text-lg font-bold text-gray-800 mb-2">Buka Website di Canva</h5>
+                                <p class="text-gray-600 mb-3">Klik tombol "Use in a design" di pojok kanan atas untuk masuk ke mode edit</p>
+                                <div class="bg-white p-4 rounded-lg border-2 border-dashed border-green-300">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-600">BUMDes Cikahuripan - Makmur Mandiri Sejahtera</span>
+                                        <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm">Use in a design</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="step-number w-10 h-10 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">2</div>
+                            <div>
+                                <h5 class="text-lg font-bold text-gray-800 mb-2">Edit Konten Website</h5>
+                                <p class="text-gray-600 mb-3">Gunakan editor Canva untuk mengubah teks, gambar, dan warna sesuai kebutuhan</p>
+                                <ul class="text-gray-600 text-sm space-y-1 ml-4">
+                                    <li>• Klik teks untuk mengedit</li>
+                                    <li>• Ganti gambar dengan foto BUMDes</li>
+                                    <li>• Sesuaikan warna dengan identitas</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="step-number w-10 h-10 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">3</div>
+                            <div>
+                                <h5 class="text-lg font-bold text-gray-800 mb-2">Publish Perubahan</h5>
+                                <p class="text-gray-600 mb-3">Setelah selesai edit, publish website untuk menerapkan perubahan</p>
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <p class="text-blue-800 text-sm">
+                                        <i class="fas fa-info-circle mr-2"></i>
+                                        Klik "Share" → "Publish as website" → Website akan otomatis terupdate
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutorial Konten -->
+                <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-6">✏️ Tips Mengelola Konten</h4>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl">
+                            <h5 class="font-bold text-purple-800 mb-4">📝 Konten yang Harus Diperbarui:</h5>
+                            <ul class="text-purple-700 space-y-2 text-sm">
+                                <li>• <strong>Informasi Kontak:</strong> Nomor telepon, email, alamat</li>
+                                <li>• <strong>Jam Operasional:</strong> Hari dan jam buka layanan</li>
+                                <li>• <strong>Daftar Harga:</strong> Tarif internet dan layanan lain</li>
+                                <li>• <strong>Berita Terbaru:</strong> Kegiatan dan program BUMDes</li>
+                                <li>• <strong>Foto Kegiatan:</strong> Dokumentasi aktivitas terkini</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl">
+                            <h5 class="font-bold text-pink-800 mb-4">🎯 Tips Konten Menarik:</h5>
+                            <ul class="text-pink-700 space-y-2 text-sm">
+                                <li>• <strong>Gunakan Bahasa Sederhana:</strong> Mudah dipahami warga</li>
+                                <li>• <strong>Tampilkan Manfaat:</strong> Jelaskan keuntungan layanan</li>
+                                <li>• <strong>Foto Berkualitas:</strong> Gunakan gambar yang jelas</li>
+                                <li>• <strong>Update Rutin:</strong> Perbarui minimal 1x seminggu</li>
+                                <li>• <strong>Call-to-Action:</strong> Ajak pengunjung menghubungi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Website -->
+    <section id="preview" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold gradient-text mb-4">👁️ Preview Website</h3>
+                <p class="text-xl text-gray-600">Lihat tampilan website BUMDes Cikahuripan saat ini</p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto">
+                <div class="preview-website">
+                    <!-- Website Preview -->
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-700 text-white p-8 text-center">
+                        <h2 class="text-4xl font-bold mb-4">BUMDes Cikahuripan</h2>
+                        <p class="text-xl mb-6 opacity-90">Makmur Mandiri Sejahtera</p>
+                        <p class="text-lg opacity-80 max-w-2xl mx-auto">
+                            Melayani kebutuhan internet, pembayaran digital, dan pemberdayaan masyarakat desa dengan teknologi terdepan
+                        </p>
+                        <div class="mt-8 flex flex-wrap justify-center gap-4">
+                            <button class="bg-white text-blue-600 px-6 py-3 rounded-full font-bold hover:bg-gray-100 transition">
+                                Hubungi Kami
+                            </button>
+                            <button class="border-2 border-white text-white px-6 py-3 rounded-full font-bold hover:bg-white hover:text-blue-600 transition">
+                                Lihat Layanan
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Services Preview -->
+                    <div class="p-8 bg-white">
+                        <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">Layanan Kami</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center p-6 bg-blue-50 rounded-xl">
+                                <div class="text-4xl mb-4">🌐</div>
+                                <h4 class="text-xl font-bold text-gray-800 mb-2">Internet WiFi</h4>
+                                <p class="text-gray-600">Akses internet cepat dan stabil untuk kebutuhan sehari-hari</p>
+                            </div>
+                            <div class="text-center p-6 bg-green-50 rounded-xl">
+                                <div class="text-4xl mb-4">💳</div>
+                                <h4 class="text-xl font-bold text-gray-800 mb-2">Pembayaran Digital</h4>
+                                <p class="text-gray-600">Layanan pembayaran listrik, air, dan kebutuhan lainnya</p>
+                            </div>
+                            <div class="text-center p-6 bg-purple-50 rounded-xl">
+                                <div class="text-4xl mb-4">📚</div>
+                                <h4 class="text-xl font-bold text-gray-800 mb-2">Pelatihan Digital</h4>
+                                <p class="text-gray-600">Edukasi teknologi untuk meningkatkan kemampuan digital</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Preview -->
+                    <div class="p-8 bg-gray-50">
+                        <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">Hubungi Kami</h3>
+                        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-blue-500 w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-phone text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800">Telepon</h5>
+                                        <p class="text-gray-600">+62 xxx-xxxx-xxxx</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-green-500 w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-envelope text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800">Email</h5>
+                                        <p class="text-gray-600">info@bumdescikahuripan.id</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-red-500 w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-map-marker-alt text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800">Alamat</h5>
+                                        <p class="text-gray-600">Desa Cikahuripan, Kec. [Nama Kecamatan]</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl">
+                                <h5 class="font-bold text-gray-800 mb-4">Jam Operasional</h5>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Senin - Jumat</span>
+                                        <span class="font-medium">08:00 - 17:00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Sabtu</span>
+                                        <span class="font-medium">08:00 - 15:00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Minggu</span>
+                                        <span class="font-medium">Tutup</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preview Actions -->
+                <div class="mt-8 text-center">
+                    <div class="bg-white p-6 rounded-xl shadow-lg inline-block">
+                        <h4 class="font-bold text-gray-800 mb-4">Aksi Preview:</h4>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <button onclick="openModal('editPreviewModal')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition">
+                                <i class="fas fa-edit mr-2"></i>Edit Konten
+                            </button>
+                            <button onclick="changeTheme('green')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition">
+                                <i class="fas fa-palette mr-2"></i>Ganti Tema
+                            </button>
+                            <button onclick="openModal('publishModal')" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-medium transition">
+                                <i class="fas fa-globe mr-2"></i>Publish Update
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-8">
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-cog text-white text-2xl"></i>
+                </div>
+                <h5 class="text-xl font-bold mb-2">Admin Panel BUMDes Cikahuripan</h5>
+                <p class="text-gray-400">Kelola website "Makmur Mandiri Sejahtera" dengan mudah</p>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-400">
+                    © 2024 BUMDes Cikahuripan. Sistem manajemen website untuk kemajuan desa.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Modal Edit Content -->
+    <div id="editContentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-screen overflow-y-auto">
+            <div class="p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">✏️ Edit Konten Website</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">Nama BUMDes:</label>
+                        <input type="text" value="BUMDes Cikahuripan" class="w-full p-3 border border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">Tagline:</label>
+                        <input type="text" value="Makmur Mandiri Sejahtera" class="w-full p-3 border border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">Deskripsi Singkat:</label>
+                        <textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none">Melayani kebutuhan internet, pembayaran digital, dan pemberdayaan masyarakat desa dengan teknologi terdepan</textarea>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-blue-800 mb-2">💡 Tips Konten:</h4>
+                        <ul class="text-blue-700 text-sm space-y-1">
+                            <li>• Gunakan bahasa yang mudah dipahami masyarakat</li>
+                            <li>• Jelaskan manfaat nyata untuk kehidupan sehari-hari</li>
+                            <li>• Sertakan informasi kontak yang mudah dihubungi</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-4 mt-8">
+                    <button onclick="closeModal('editContentModal')" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-3 rounded-xl font-bold transition duration-300">
+                        Batal
+                    </button>
+                    <button onclick="saveContent()" class="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-3 rounded-xl font-bold transition duration-300">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Publish -->
+    <div id="publishModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full">
+            <div class="p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">🌐 Publish Website BUMDes Cikahuripan</h3>
+                
+                <div class="space-y-6">
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <h4 class="font-bold text-green-800 mb-4">Langkah 1: Buka Editor Canva</h4>
+                        <p class="text-green-700 mb-4">Klik tombol "Use in a design" untuk masuk ke mode edit website</p>
+                        <div class="bg-white p-4 rounded-lg border-2 border-dashed border-green-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">BUMDes Cikahuripan - Makmur Mandiri Sejahtera</span>
+                                <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm">Use in a design</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <h4 class="font-bold text-blue-800 mb-4">Langkah 2: Edit & Publish</h4>
+                        <ol class="text-blue-700 space-y-2">
+                            <li>1. Edit konten sesuai kebutuhan BUMDes</li>
+                            <li>2. Klik menu "Share" di toolbar atas</li>
+                            <li>3. Pilih "Publish as website"</li>
+                            <li>4. Website akan otomatis terupdate</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-xl">
+                        <h4 class="font-bold text-purple-800 mb-4">Langkah 3: Bagikan Link</h4>
+                        <p class="text-purple-700 mb-4">Setelah publish, bagikan link website ke:</p>
+                        <ul class="text-purple-700 space-y-1">
+                            <li>• Media sosial BUMDes</li>
+                            <li>• Grup WhatsApp warga</li>
+                            <li>• Papan pengumuman desa</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <button onclick="closeModal('publishModal')" class="w-full mt-6 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white py-3 rounded-xl font-bold transition duration-300">
+                    Mengerti, Tutup Panduan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.getElementById(modalId).classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.getElementById(modalId).classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Edit functions
+        function editField(field) {
+            const messages = {
+                nama: 'Mengedit nama BUMDes...',
+                tagline: 'Mengedit tagline...',
+                deskripsi: 'Mengedit deskripsi layanan...'
+            };
+            showNotification(messages[field] + ' ✏️');
+        }
+
+        function editContact(type) {
+            const messages = {
+                phone: 'Mengedit nomor telepon...',
+                email: 'Mengedit alamat email...',
+                address: 'Mengedit alamat lengkap...',
+                hours: 'Mengedit jam operasional...'
+            };
+            showNotification(messages[type] + ' 📞');
+        }
+
+        function editService(service) {
+            const messages = {
+                wifi: 'Mengedit layanan WiFi...',
+                payment: 'Mengedit layanan pembayaran...',
+                training: 'Mengedit layanan pelatihan...'
+            };
+            showNotification(messages[service] + ' 🛠️');
+        }
+
+        function editPricing() {
+            showNotification('Mengedit daftar harga layanan... 💰');
+        }
+
+        // Theme changer
+        function changeTheme(color) {
+            const themes = {
+                blue: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                green: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                purple: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+                orange: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+                teal: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+                pink: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)'
+            };
+            
+            const heroSection = document.querySelector('.hero-bg');
+            const previewHeader = document.querySelector('.preview-website .bg-gradient-to-r');
+            
+            if (heroSection) {
+                heroSection.style.background = themes[color];
+            }
+            if (previewHeader) {
+                previewHeader.style.background = themes[color];
+            }
+            
+            showNotification(`Tema ${color} diterapkan ke website BUMDes Cikahuripan! 🎨`);
+        }
+
+        // Save functions
+        function saveContent() {
+            showNotification('Konten berhasil disimpan! Jangan lupa publish untuk menerapkan perubahan. ✅');
+            closeModal('editContentModal');
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            // Mobile menu functionality
+            showNotification('Menu mobile dibuka 📱');
+        }
+
+        // Notification system
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = ['editContentModal', 'publishModal', 'themeModal', 'contactModal', 'serviceModal', 'designModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (modal && event.target === modal) {
+                    closeModal(modalId);
+                }
+            });
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling to all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Show welcome message
+            setTimeout(() => {
+                showNotification('Selamat datang di Admin Panel BUMDes Cikahuripan! 🎉');
+            }, 1000);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97441900300aea86',t:'MTc1NjA1MTU5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
